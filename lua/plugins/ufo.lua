@@ -18,7 +18,14 @@ return {
 		-- 	lineFoldingOnly = true,
 		-- }
 
-		require("ufo").setup()
+		-- require("ufo").setup()
+    require("ufo").setup({
+			provider_selector = function(_, filetype)
+				if filetype == "yaml" then
+					return require("nvim-yaml.integrations.ufo").provider
+				end
+			end,
+		})
 
 		-- Using ufo provider need remap `zR` and `zM`. If Neovim is 0.6.1, remap yourself
     -- `za` to toggle folds
